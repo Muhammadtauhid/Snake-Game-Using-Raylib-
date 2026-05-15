@@ -18,7 +18,7 @@ Color neonGreen = { 57, 255,  20, 255}; // food tint
 // ─────────────────────────────────────────────────────────────────────────────
 
 int cellSize=20;
-int cellCount=30;
+int cellCount=25;
 int offset = 75;
 double lastUpdatetime=0;
 
@@ -87,7 +87,7 @@ class Food{
         UnloadTexture(texture);
     }
     void Draw(){//to draw food
-        DrawTexture(texture,offset+position.x*cellSize,offset+position.y*cellSize,RED);
+        DrawTexture(texture,offset+position.x*cellSize,offset+position.y*cellSize,BLUE);
     }
     //randomizer
     Vector2 GenerateRandomPos(deque<Vector2> snakeBody){
@@ -101,6 +101,21 @@ class Game:public Snake{//single inheritence
     public:
     Food food=Food();
     bool running=true;
+    int score=0;
+    Sound eatsound;
+    Sound wallsound;
+
+    Game(){
+        InitAudioDevice();
+        eatsound = LoadSound("Sound/collect_1.wav");
+        wallsound = LoadSound("Sound/computer_1.wav");
+    };
+    ~Game(){
+        UnloadSound(eatsound);
+        UnloadSound(wallsound);
+        CloseAudioDevice();
+
+    };
     void Draw(){
         food.Draw();
         Snake::Draw();
@@ -112,6 +127,8 @@ class Game:public Snake{//single inheritence
         if(Vector2Equals(Snake::body[0],food.position)){
             food.position=food.GenerateRandomPos({});
             Snake::addSegment=true;
+            score++;
+            PlaySound(eatsound);
         }
     }
    void Update() {
@@ -126,6 +143,8 @@ class Game:public Snake{//single inheritence
         Snake::Reset();
         food.position=food.GenerateRandomPos(Snake::body);
         running =false;
+        score=0;
+        PlaySound(wallsound);
         
     }
 
@@ -186,7 +205,8 @@ int main () {
         DrawRectangleGradientV(bx,       by,       bt, bh, borderA, borderB); // left
         DrawRectangleGradientV(bx+bw-bt, by,       bt, bh, borderB, borderA); // right
 
-        DrawText("SpicyMango Project", offset-5, 20, 40, borderA);
+        DrawText("Project SpicySnake", offset-5, 20, 35, borderA);
+        DrawText(TextFormat("%i",game.score),offset-5,offset+cellSize*cellCount+10,35,bgTop);
         game.Draw();
         EndDrawing();
     }
