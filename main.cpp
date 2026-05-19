@@ -6,8 +6,8 @@
 
 using namespace std;
 
-// ── COLORS ───────────────────────────────────────────────────────────────────
-Color green     = {166, 200, 100, 255}; // original background green
+
+Color green     = {166, 200, 100, 255}; //background green
 Color bgTop     = { 75,  0, 130, 255};  // deep purple  (gradient top)
 Color bgBottom  = {  0, 80, 200, 255};  // deep blue    (gradient bottom)
 Color borderA   = {  0, 180, 255, 255}; // neon cyan-blue  (border gradient A)
@@ -15,7 +15,6 @@ Color borderB   = {120,   0, 255, 255}; // neon violet     (border gradient B)
 Color neonRed   = {255,  30,  30, 255}; // snake head
 Color neonDkRed = {160,   0,   0, 255}; // snake body
 Color neonGreen = { 57, 255,  20, 255}; // food tint
-// ─────────────────────────────────────────────────────────────────────────────
 
 int cellSize=20;
 int cellCount=25;
