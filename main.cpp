@@ -195,7 +195,6 @@ int main () {
 
         ClearBackground(green);
 
-        // ── Gradient border (4 sides) ────────────────────────────────────────
         int bx = offset-5,  by = offset-5;
         int bw = cellSize*cellCount+10,  bh = cellSize*cellCount+10;
         int bt = 5;
